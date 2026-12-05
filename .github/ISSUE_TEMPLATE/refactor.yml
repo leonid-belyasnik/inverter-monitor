@@ -1,0 +1,58 @@
+name: Refactor
+description: Change structure without changing behaviour (or with an explicitly stated change)
+labels: ["type:refactor"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Firmware, Backend, Qt Client, Infrastructure, Documentation]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: Estimate
+      options: [XS, S, M, L, XL]
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current problem
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: Target structure
+    validations:
+      required: true
+  - type: dropdown
+    id: behaviour
+    attributes:
+      label: Behaviour stays identical
+      options: ["Yes", "No — the change is described in the target structure"]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Regression tests that prove it
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
