@@ -1,0 +1,66 @@
+name: Test
+description: A verification task (automated suite, bench procedure or acceptance check)
+labels: ["type:test"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: The component this test verifies
+      options: [Firmware, Backend, Qt Client, Infrastructure, Documentation]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: Estimate
+      options: [XS, S, M, L, XL]
+  - type: textarea
+    id: what
+    attributes:
+      label: What is verified
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options: [CI, Bench, Staging, Production]
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Procedure
+      description: Steps, or a link to the procedure document
+    validations:
+      required: true
+  - type: textarea
+    id: pass
+    attributes:
+      label: Pass criteria
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Where results are recorded
+      description: e.g. CI job, hardware verification log
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Flags
+      options:
+        - label: Requires hardware (inverter or specific conditions)
+        - label: Security-relevant

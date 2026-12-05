@@ -1,0 +1,60 @@
+name: Spike
+description: A time-boxed investigation that ends in a decision (ADR or decision note), not production code
+labels: ["type:spike"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Firmware, Backend, Qt Client, Infrastructure, Documentation]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: Timebox
+      description: "Default S (1 d) or less"
+      options: [XS, S, M]
+  - type: textarea
+    id: question
+    attributes:
+      label: Question to answer
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options to evaluate
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Evidence required to close
+      description: Numbered; what must be shown before the decision is recorded
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected output
+      description: ADR number, decision note or prototype branch
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: "Record them as 'blocked by' relationships; list them here for context"
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Flags
+      options:
+        - label: Requires hardware (inverter or specific conditions)
+        - label: Security-relevant

@@ -1,0 +1,53 @@
+name: Documentation
+description: Add, correct or remove documentation
+labels: ["type:documentation"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Firmware, Backend, Qt Client, Infrastructure, Documentation]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: Estimate
+      options: [XS, S, M, L, XL]
+  - type: input
+    id: audience
+    attributes:
+      label: Audience
+      description: e.g. users, contributors, operators
+    validations:
+      required: true
+  - type: textarea
+    id: documents
+    attributes:
+      label: Documents affected
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source of truth
+      options: [Code, ADR, Hardware verification log, Vendor reference]
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies

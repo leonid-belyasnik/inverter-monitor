@@ -1,0 +1,67 @@
+name: Feature
+description: A new capability, small enough for one pull request
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Firmware, Backend, Qt Client, Infrastructure, Documentation]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: "P0 = Alpha 1, P1 = Alpha 2, P2 = unscheduled, P3 = post-Alpha idea"
+      options: [P0, P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: Estimate
+      description: "XS = 0.25 d, S = 1 d, M = 2.5 d, L = 5 d, XL > 5 d (XL must be split before Ready)"
+      options: [XS, S, M, L, XL]
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why is this needed? What exists today?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: In scope / out of scope
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered and verifiable
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test requirements
+      description: Unit / integration / hardware / manual
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: "Record them as 'blocked by' relationships; list them here for context"
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Flags
+      options:
+        - label: Requires hardware (inverter or specific conditions)
+        - label: Requires macOS / Xcode
+        - label: Changes a public contract (MQTT, REST, WebSocket, DB schema)
+        - label: Security-relevant
