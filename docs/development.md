@@ -15,7 +15,7 @@ Main tools:
 
 Ninja is available as an optional CMake build system. The project should use its existing build configuration rather than introducing additional build configurations without a concrete reason.
 
-The local development environment uses Docker for infrastructure services. GitLab CI builds and tests the project.
+The local development environment uses Docker for infrastructure services. GitHub Actions builds and tests the project (see [Continuous Integration](#continuous-integration)).
 
 ## Project Build
 
@@ -121,7 +121,10 @@ Do not introduce new mandatory tools or checks without considering their effect 
 
 ## Continuous Integration
 
-GitLab CI builds the project and runs tests.
+GitHub Actions is the only CI system ([ADR 011](decisions/011-ci-and-image-registry.md)):
+
+* `.github/workflows/ci.yml` runs on pushes and pull requests to `main` and `alpha`: it builds the backend, runs `ctest` against a `postgres:17` service, and lints and builds the UI.
+* `.github/workflows/images.yml` runs on version tags (`v*`): it builds the backend (`runtime` target) and UI images for `linux/amd64` and `linux/arm64` and publishes them to the GitHub Container Registry as `ghcr.io/leonid-belyasnik/inverter-monitor` and `ghcr.io/leonid-belyasnik/inverter-monitor/ui`, tagged with the Git tag and the short commit SHA.
 
 For code changes, verify that the relevant build and tests pass locally where practical, and check the CI result before considering the change complete.
 
