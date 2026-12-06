@@ -60,9 +60,9 @@ The backend connects to an existing broker; this deployment does not start one.
 
 ## 3. Build the images
 
-The repository does not publish images to a public registry, so build them on
-the server from a release tag. The build contexts and target match
-`.gitlab-ci.yml`. Run in the **source directory**:
+This guide builds the images on the server from a release tag. The build
+contexts and target match the image workflow
+(`.github/workflows/images.yml`). Run in the **source directory**:
 
 ```bash
 git clone <repository-url> ~/inverter-monitor
@@ -282,7 +282,11 @@ Not provided by the repository yet:
 
 * A deployment Compose file in the repository (section 5 must be created by
   hand).
-* Published public images; images must be built from source.
+* Deployment from published images. Version tags that contain
+  `.github/workflows/images.yml` (the Alpha line) publish the backend and UI
+  images to `ghcr.io/leonid-belyasnik/inverter-monitor` and
+  `ghcr.io/leonid-belyasnik/inverter-monitor/ui` (ADR 011), but Beta tags
+  have no published images and this guide still builds from source.
 * Authentication and TLS for the UI, REST API and WebSocket.
 * MQTT over TLS in the backend and the ESP32 firmware.
 * Health checks for the `backend` and `ui` containers.
