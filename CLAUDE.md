@@ -78,4 +78,4 @@ Alpha development happens on the long-lived `alpha` branch (the default branch u
 
 - `.clang-format`: LLVM-based, tabs (width 4), 100 columns, braces on next line for classes/functions. Keep whole-file/project formatting in separate commits from functional changes.
 - Update the relevant `docs/` file when an API, protocol, migration rule or workflow changes; `docs/` is expected to match the code.
-- Firmware register addresses for PV/grid/load power are not yet hardware-verified; `docs/references/deye-single-phase-modbus.md` is a secondary (translated) reference.
+- Firmware register addresses for PV/grid/load power are not yet hardware-verified; see `firmware/esp32-relay/REGISTER_MAP.md`.
