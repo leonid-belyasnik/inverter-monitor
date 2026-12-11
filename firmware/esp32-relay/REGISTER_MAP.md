@@ -30,7 +30,7 @@ Read only in diagnostic mode and printed to the serial console. They are **not**
 | `172` | Grid CT power (external CT) | Different quantity from `169`; depends on CT installation. |
 | `175` | Inverter AC output power | Not the same as load power. |
 | `178` | Load power (L1 + L2) | At least one community table maps this to grid power instead. |
-| `179` | Unknown | No public source found. |
+| `179` | Unknown | Not in the community tables. Vendor documentation lists it as a load current, see Protocol Notes. |
 | `186` | PV1 power | Consistent across LP1-family tables. |
 | `187` | PV2 power | Consistent across LP1-family tables. |
 
@@ -71,6 +71,8 @@ Defined but not read by the firmware:
 
 The firmware is read-only: it implements only function `0x03`. Writing needs function `0x10`. **Never write** register `055` (factory function test) or the factory and calibration blocks `297`–`310` and `376`–`389`.
 
+Treat registers `020`–`058` and `200`–`299` as write-restricted too: they are settings that change grid protection, battery limits and operating mode (for example `043` power off, `044` factory reset, `051` grid standard, `240` factory PWM test). Do not write any of them without a reviewed plan.
+
 Remote control registers, for later work (untested; absent from the main register table, so treat them with extra caution):
 
 | Register | Purpose |
@@ -81,6 +83,8 @@ Remote control registers, for later work (untested; absent from the main registe
 | `137` | `0` total power; per-phase control is reported not to work |
 | `141` | Target SOC (battery control) |
 | `142` | Power setpoint (AC control): negative = buy from grid, positive = feed to grid. Unit not stated; probably 0.1 % of rated power |
+
+In remote mode the battery maximum charge and discharge currents (`210`, `211`) still limit battery power, but grid import may exceed the configured import limit (`036`). `141` has no effect in AC control, and `142` has none in battery control.
 
 ## Production Gates
 
