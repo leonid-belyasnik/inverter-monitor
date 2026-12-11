@@ -27,6 +27,7 @@ cp .env.example .env                       # first time; edit placeholders
 docker compose up -d mqtt postgres         # Mosquitto :1883, PostgreSQL :5432
 cmake -S . -B build -DBUILD_TESTING=ON     # only if build/ is not configured yet
 cmake --build build                        # prefer the existing build dir; don't add new ones
+scripts/test-backend.sh                                             # build + all tests, throwaway PostgreSQL in Docker
 ctest --test-dir build --output-on-failure
 ctest --test-dir build -R TelemetryParserTest --output-on-failure   # single test
 docker compose --profile test run --rm test                         # tests in container

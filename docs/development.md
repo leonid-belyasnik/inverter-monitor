@@ -17,6 +17,59 @@ Ninja is available as an optional CMake build system. The project should use its
 
 The local development environment uses Docker for infrastructure services. GitHub Actions builds and tests the project (see [Continuous Integration](#continuous-integration)).
 
+### Build Dependencies
+
+On Ubuntu 24.04, install the same packages that CI uses:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y cmake g++ make pkg-config libpq-dev libboost-json-dev \
+  libmosquitto-dev libgtest-dev postgresql-client
+```
+
+### Windows + WSL2
+
+On Windows, the backend and the Docker images are built inside WSL2.
+
+1. In PowerShell as administrator, install Ubuntu and create a Linux user when asked:
+
+   ```powershell
+   wsl --update
+   wsl --install -d Ubuntu-24.04
+   ```
+
+2. Open Ubuntu from the Start menu, or run `wsl -d Ubuntu-24.04` in Windows Terminal. To paste into the terminal, use `Ctrl+Shift+V` or a right-click.
+3. Check that `/etc/wsl.conf` enables systemd:
+
+   ```ini
+   [boot]
+   systemd=true
+   ```
+
+4. Update the system:
+
+   ```bash
+   sudo apt update && sudo apt upgrade -y
+   ```
+
+5. Install Docker Engine from the [official Docker apt repository](https://docs.docker.com/engine/install/ubuntu/): `docker-ce`, `docker-ce-cli`, `containerd.io`, `docker-buildx-plugin` and `docker-compose-plugin`. Then allow your user to run Docker:
+
+   ```bash
+   sudo usermod -aG docker $USER
+   ```
+
+   Run `wsl --terminate Ubuntu-24.04` in PowerShell and open Ubuntu again.
+
+6. To build `arm64` images, install the emulator:
+
+   ```bash
+   sudo apt-get install -y qemu-user-static
+   ```
+
+7. Install the [build dependencies](#build-dependencies).
+8. Clone the repository into the Linux file system, for example `~/src/inverter-monitor`. Builds under `/mnt/c` are slow.
+9. Verify the setup with `docker run --rm hello-world` and [run the tests](#tests).
+
 ## Project Build
 
 Use the existing CMake build directory and configuration.
@@ -53,11 +106,21 @@ Database connection settings are read from the standard libpq `PG*` environment 
 
 ## Tests
 
-Run the test suite with:
+With Docker and the [build dependencies](#build-dependencies) installed, build the backend and run the whole test suite with:
+
+```bash
+scripts/test-backend.sh
+```
+
+The script starts an empty `postgres:17` container on a random local port, builds into `build`, runs `ctest`, and removes the container. A PostgreSQL that is already running is not touched. Arguments are passed to `ctest`, for example `scripts/test-backend.sh -R MigrationRunnerTest`.
+
+To use your own database instead, set the libpq `PG*` variables and run:
 
 ```bash
 ctest --test-dir build --output-on-failure
 ```
+
+`MeasurementRepositoryTest`, `MigrationRunnerTest` and `ApiRoutesTest` need a database; the other tests do not. Use an empty one, because existing measurements can make tests fail.
 
 For code changes:
 
