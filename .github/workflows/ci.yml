@@ -105,3 +105,19 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # The whole history: a secret removed by a later commit is still leaked.
+          fetch-depth: 0
+
+      - name: Scan the git history with gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --redact --verbose --no-banner

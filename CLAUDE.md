@@ -50,7 +50,7 @@ The UI device ID is fixed at build time in `ui/src/deviceConfig.ts`.
 
 Firmware: copy `firmware/esp32-relay/include/secrets.example.h` to `secrets.h` (gitignored; build fails without it), then build with PlatformIO from `firmware/esp32-relay/`.
 
-CI: GitHub Actions only (ADR 011). `.github/workflows/ci.yml` builds the backend, runs ctest against a `postgres:17` service, and lints and builds the UI on pushes and PRs to `main`/`alpha`. `.github/workflows/images.yml` publishes multi-arch (amd64/arm64) backend and UI images to GHCR on `v*` tags.
+CI: GitHub Actions only (ADR 011). `.github/workflows/ci.yml` builds the backend, runs ctest against a `postgres:17` service, and lints and builds the UI on pushes and PRs to `main`/`alpha`. It also scans the full git history for secrets with gitleaks (job `Secret scan`). `.github/workflows/images.yml` publishes multi-arch (amd64/arm64) backend and UI images to GHCR on `v*` tags.
 
 ## Architecture
 
