@@ -262,26 +262,6 @@ TEST_F(MigrationRunnerTest, UpgradesOriginalSchemaWithoutDeviceId)
 	          (std::vector<std::string>{"NULL", "NULL"}));
 }
 
-TEST_F(MigrationRunnerTest, UpgradesSchemaWithoutGridVoltage)
-{
-	ASSERT_TRUE(execute(originalMeasurementsSql));
-	ASSERT_TRUE(execute(addDeviceIdSql));
-	ASSERT_TRUE(execute("INSERT INTO measurements (device_id, measured_at, battery_soc) "
-	                    "VALUES ('deye-esp32-001', '2026-01-01T00:00:00Z', 55)"));
-
-	MigrationRunner runner(*m_connection, database::allMigrations());
-
-	const auto result = runner.run();
-
-	ASSERT_TRUE(result.ok) << result.error;
-	EXPECT_EQ(result.appliedCount, 4);
-	EXPECT_EQ(appliedVersions(), allVersions);
-	EXPECT_EQ(measurementColumns(), expectedMeasurementColumns);
-	EXPECT_EQ(queryColumn("SELECT device_id || ' ' || coalesce(grid_voltage::text, 'NULL') "
-	                      "FROM measurements"),
-	          (std::vector<std::string>{"deye-esp32-001 NULL"}));
-}
-
 TEST_F(MigrationRunnerTest, PreservesExistingMeasurementValues)
 {
 	ASSERT_TRUE(execute(originalMeasurementsSql));
@@ -310,6 +290,9 @@ TEST_F(MigrationRunnerTest, PreservesExistingMeasurementValues)
 	const auto result = runner.run();
 
 	ASSERT_TRUE(result.ok) << result.error;
+	EXPECT_EQ(result.appliedCount, 4);
+	EXPECT_EQ(appliedVersions(), allVersions);
+	EXPECT_EQ(measurementColumns(), expectedMeasurementColumns);
 	EXPECT_EQ(queryColumn(snapshotSql), before);
 	EXPECT_EQ(queryText("SELECT count(*) FROM measurements WHERE grid_voltage IS NULL"), "3");
 	EXPECT_EQ(queryText("SELECT count(*) FROM measurements WHERE grid_relay_on IS NULL"), "3");

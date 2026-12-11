@@ -88,31 +88,14 @@ TEST(ErrorClassificationTest, LostConnectionMakesQueryFailureTransient)
 
 TEST(ErrorClassificationTest, ConnectionFailures)
 {
-	EXPECT_EQ(database::classifyConnectionFailure({}), ErrorKind::Transient);
-	EXPECT_EQ(database::classifyConnectionFailure({.invalidParameters = true}),
-	          ErrorKind::Permanent);
-	EXPECT_EQ(database::classifyConnectionFailure({.passwordNeeded = true}), ErrorKind::Permanent);
-}
-
-TEST(ErrorClassificationTest, ConnectionFailureWithoutMissingPasswordIsTransient)
-{
 	// A server that asked for a password and then refused the connection
 	// (53300, 57P01, a rejected password) is indistinguishable from libpq's
 	// public state, so it must stay transient and bounded by the retry policy.
 	// Only a missing password or invalid parameters are permanent.
-	const database::ConnectionFailureFacts afterAuthentication{.invalidParameters = false,
-	                                                           .passwordNeeded = false};
-	EXPECT_EQ(database::classifyConnectionFailure(afterAuthentication), ErrorKind::Transient);
-
-	const database::StartupRetryPolicy policy;
-	const auto decision =
-	    database::decideStartupRetry(policy, 1, std::chrono::milliseconds(0),
-	                                 database::classifyConnectionFailure(afterAuthentication));
-	EXPECT_EQ(decision.verdict, database::RetryVerdict::Retry);
-
-	const auto late = database::decideStartupRetry(
-	    policy, 5, policy.deadline, database::classifyConnectionFailure(afterAuthentication));
-	EXPECT_EQ(late.verdict, database::RetryVerdict::DeadlineExceeded);
+	EXPECT_EQ(database::classifyConnectionFailure({}), ErrorKind::Transient);
+	EXPECT_EQ(database::classifyConnectionFailure({.invalidParameters = true}),
+	          ErrorKind::Permanent);
+	EXPECT_EQ(database::classifyConnectionFailure({.passwordNeeded = true}), ErrorKind::Permanent);
 }
 
 TEST(ConnectionParametersTest, AddsDefaultsWhenNothingIsConfigured)

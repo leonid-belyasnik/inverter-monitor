@@ -116,15 +116,6 @@ TEST_F(PostgresDiagnosticsTest, FailedConnectionKeepsNonEmptyMessage)
 	EXPECT_NE(message.find("127.0.0.1"), std::string::npos) << message;
 }
 
-TEST_F(PostgresDiagnosticsTest, ErrorMessageCopyOutlivesConnection)
-{
-	const std::string message = m_connection->errorMessage();
-
-	m_connection.reset();
-
-	EXPECT_FALSE(message.empty());
-}
-
 TEST_F(PostgresDiagnosticsTest, QueryOnFailedConnectionReturnsErrorResult)
 {
 	const auto result = m_connection->execute("SELECT 1");

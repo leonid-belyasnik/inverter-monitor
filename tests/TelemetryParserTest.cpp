@@ -139,7 +139,7 @@ TEST(TelemetryParserTest, AcceptsAbsentOptionalPowerFields)
 	EXPECT_DOUBLE_EQ(measurement->batterySoc, 98.0);
 }
 
-TEST(TelemetryParserTest, AcceptsNullOptionalPowerFields)
+TEST(TelemetryParserTest, AcceptsNullOptionalFields)
 {
 	const std::string payload = R"json(
 {
@@ -151,7 +151,9 @@ TEST(TelemetryParserTest, AcceptsNullOptionalPowerFields)
         "grid_power_w": null,
         "battery_power_w": 150.0,
         "load_power_w": null,
-        "battery_soc_pct": 60.0
+        "battery_soc_pct": 60.0,
+        "grid_voltage_v": null,
+        "grid_relay_on": null
     }
 }
 )json";
@@ -166,6 +168,7 @@ TEST(TelemetryParserTest, AcceptsNullOptionalPowerFields)
 	EXPECT_FALSE(measurement->gridPower.has_value());
 	EXPECT_FALSE(measurement->loadPower.has_value());
 	EXPECT_FALSE(measurement->gridVoltage.has_value());
+	EXPECT_FALSE(measurement->gridRelayOn.has_value());
 	EXPECT_DOUBLE_EQ(measurement->batteryPower, 150.0);
 	EXPECT_DOUBLE_EQ(measurement->batterySoc, 60.0);
 }
@@ -212,29 +215,6 @@ TEST(TelemetryParserTest, KeepsZeroGridVoltageAsValue)
 	ASSERT_TRUE(measurement.has_value());
 	ASSERT_TRUE(measurement->gridVoltage.has_value());
 	EXPECT_DOUBLE_EQ(measurement->gridVoltage.value(), 0.0);
-}
-
-TEST(TelemetryParserTest, AcceptsNullGridVoltage)
-{
-	const std::string payload = R"json(
-{
-    "schema_version": 1,
-    "seq": 8,
-    "measured_at": "2026-09-24T18:50:00.316Z",
-    "measurement": {
-        "battery_power_w": 150.0,
-        "battery_soc_pct": 60.0,
-        "grid_voltage_v": null
-    }
-}
-)json";
-
-	const protocol::TelemetryParser parser;
-
-	const auto measurement = parser.parse(payload);
-
-	ASSERT_TRUE(measurement.has_value());
-	EXPECT_FALSE(measurement->gridVoltage.has_value());
 }
 
 TEST(TelemetryParserTest, RejectsNonNumericGridVoltage)
@@ -312,29 +292,6 @@ TEST(TelemetryParserTest, KeepsGridRelayOffAsValue)
 	ASSERT_TRUE(measurement.has_value());
 	EXPECT_EQ(measurement->gridRelayOn, std::optional<bool>(false));
 	EXPECT_DOUBLE_EQ(measurement->gridVoltage.value(), 187.3);
-}
-
-TEST(TelemetryParserTest, AcceptsNullGridRelay)
-{
-	const std::string payload = R"json(
-{
-    "schema_version": 1,
-    "seq": 11,
-    "measured_at": "2026-09-24T18:50:00.316Z",
-    "measurement": {
-        "battery_power_w": 150.0,
-        "battery_soc_pct": 60.0,
-        "grid_relay_on": null
-    }
-}
-)json";
-
-	const protocol::TelemetryParser parser;
-
-	const auto measurement = parser.parse(payload);
-
-	ASSERT_TRUE(measurement.has_value());
-	EXPECT_FALSE(measurement->gridRelayOn.has_value());
 }
 
 TEST(TelemetryParserTest, RejectsNonBooleanGridRelay)
