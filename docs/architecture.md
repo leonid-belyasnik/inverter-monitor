@@ -222,7 +222,7 @@ The implemented REST functionality includes:
 
 The WebSocket API provides real-time telemetry updates to subscribed clients.
 
-**Current runtime status:** `inverter-monitor` starts the HTTP REST server on port `8080` and the WebSocket server on port `8081`. The HTTP server binds before the service threads start, so a bind failure is reported during startup. Both servers run in separate threads and are stopped when the process receives SIGINT or SIGTERM. `api-server` remains an API development executable; its HTTP `run()` call is disabled.
+**Current runtime status:** `inverter-monitor` starts the HTTP REST server on port `8080` and the WebSocket server on port `8081`. The HTTP server binds before the service threads start, so a bind failure is reported during startup. Both servers run in separate threads and are stopped when the process receives SIGINT or SIGTERM.
 
 ## Data Flow
 
@@ -294,11 +294,3 @@ The main runtime executable initializes the database, repository, WebSocket serv
 It is responsible for the MQTT-to-database and MQTT-to-WebSocket telemetry flow.
 
 The HTTP REST server is started on port `8080` in its own thread.
-
-### `api-server`
-
-This executable is intended for isolated API development and testing.
-
-The HTTP server's `run()` call is currently disabled in this development executable. The production `inverter-monitor` executable starts HTTP on port `8080` and WebSocket on port `8081`.
-
-The `inverter-monitor` executable provides the running HTTP REST endpoint.

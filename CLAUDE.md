@@ -34,7 +34,7 @@ docker compose --profile test run --rm test                         # tests in c
 
 `MeasurementRepositoryTest`, `MigrationRunnerTest` and `ApiRoutesTest` need a real PostgreSQL reachable through libpq `PG*` variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`/`PGPASSFILE`). Migration tests create and drop their own schema per test. Pure-logic tests (parser, adapter, router, error classification) need no services.
 
-Runtime: `build/backend/inverter-monitor` (reads `PG*` and `MQTT_HOST/PORT/USERNAME/PASSWORD`; REST on fixed port 8080, WebSocket on 8081) and the simulator `build/simulator/gateway-simulator` (`MQTT_HOST`, `MQTT_PORT`, `DEVICE_ID`; no credentials support). `build/tests/websocket_client` is a manual WebSocket client, not a ctest. `api-server` is a dev-only executable whose HTTP `run()` is disabled — use `inverter-monitor` for runtime checks.
+Runtime: `build/backend/inverter-monitor` (reads `PG*` and `MQTT_HOST/PORT/USERNAME/PASSWORD`; REST on fixed port 8080, WebSocket on 8081) and the simulator `build/simulator/gateway-simulator` (`MQTT_HOST`, `MQTT_PORT`, `DEVICE_ID`; no credentials support). `build/tests/websocket_client` is a manual WebSocket client, not a ctest.
 
 UI (`ui/`, Node 24):
 

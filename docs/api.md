@@ -8,7 +8,6 @@ The API layer contains REST HTTP and WebSocket interfaces for accessing inverter
 
 * WebSocket server is started by `inverter-monitor` and listens on port `8081`.
 * `inverter-monitor` starts the HTTP server on port `8080` and WebSocket server on port `8081`.
-* The `api-server` development executable currently starts the WebSocket server only; its HTTP server `run()` call is disabled.
 
 REST endpoints described below are available from the running `inverter-monitor` executable.
 
