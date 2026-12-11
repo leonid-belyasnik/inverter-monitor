@@ -28,8 +28,6 @@ The WebSocket server uses its own Boost.Asio `io_context`, running in a dedicate
 
 At the time this decision was recorded, the REST routes and HTTP server existed but were not started by the main runtime. The current `inverter-monitor` runtime now starts REST HTTP on port `8080` and WebSocket on port `8081`.
 
-The `api-server` executable remains a separate development executable: its HTTP server `run()` call is disabled, and it starts only the WebSocket server.
-
 This implementation-status update does not change the architectural decision.
 
 ## Consequences
@@ -39,7 +37,7 @@ This implementation-status update does not change the architectural decision.
 * Real-time measurements are delivered through WebSocket subscriptions.
 * The application ingestion flow remains the integration point between MQTT, persistence, and real-time publication.
 * WebSocket network operations are separated from the MQTT communication path.
-* The main runtime exposes both interfaces; the development `api-server` still requires HTTP to be enabled if REST access is needed there.
+* The main runtime exposes both interfaces.
 
 ## Alternatives Considered
 

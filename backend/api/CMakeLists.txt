@@ -19,12 +19,3 @@ target_link_libraries(api
         Boost::headers
         Boost::json
 )
-
-add_executable(api-server
-    ApiServerMain.cpp
-)
-
-target_link_libraries(api-server
-    PRIVATE
-        api
-)

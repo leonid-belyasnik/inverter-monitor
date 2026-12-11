@@ -92,7 +92,7 @@ Telemetry Simulator
 
 A successful check confirms that telemetry can be received, parsed, persisted, and delivered to subscribed WebSocket clients.
 
-The main `inverter-monitor` runtime starts REST HTTP on port `8080` and WebSocket on port `8081`. The separate `api-server` development executable still does not run its HTTP server. A successful runtime check for `inverter-monitor` can include REST endpoint availability as well as telemetry delivery to WebSocket clients.
+The main `inverter-monitor` runtime starts REST HTTP on port `8080` and WebSocket on port `8081`. A successful runtime check for `inverter-monitor` can include REST endpoint availability as well as telemetry delivery to WebSocket clients.
 
 ## Code Formatting
 
