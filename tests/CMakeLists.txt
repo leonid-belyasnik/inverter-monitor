@@ -154,12 +154,3 @@ add_test(
     NAME HttpServerTest
     COMMAND http_server_test
 )
-
-add_executable(websocket_client
-    WebSocketClient.cpp
-)
-
-target_link_libraries(websocket_client
-    PRIVATE
-        Boost::headers
-)
