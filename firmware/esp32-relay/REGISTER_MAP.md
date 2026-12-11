@@ -4,8 +4,6 @@ The firmware definitions live in [`include/RegisterMap.h`](include/RegisterMap.h
 
 Deye does not publish a complete, model-specific register map for the SG05LP1. Public community tables are written for the related single-phase LP1 family (Sunsynk/Deye 5–8 kW) and do not always agree. Treat every register that is not marked **verified** as a hypothesis.
 
-A translated copy of Deye's single-phase Modbus RTU protocol document (full register map, protocol parameters, alarm and fault codes) is available as the [Deye single-phase Modbus reference](../../docs/references/deye-single-phase-modbus.md). It describes the protocol family and does not name the SG05LP1 model. Its entries are manufacturer statements, not verification on this inverter: a register is verified only when it is listed as **verified** below. The reference also lists registers, such as `178` and `179`, that it describes differently from the candidate tables here; its section 8 compares them with this firmware.
-
 All registers are read with Modbus function `0x03` (Read Holding Registers), slave `1`, one register per request.
 
 ## Verified Registers
@@ -38,6 +36,51 @@ Read only in diagnostic mode and printed to the serial console. They are **not**
 
 Primary source: kellerza/sunsynk single-phase definitions,
 <https://github.com/kellerza/sunsynk/blob/main/src/sunsynk/definitions/single_phase.py>.
+
+## Protocol Notes
+
+Some entries come from vendor protocol documentation for the single-phase family, which does not name the SG05LP1. None of them is verified on this inverter unless the register is listed under **Verified Registers**.
+
+- Port: Modbus RTU, 9600 baud; the firmware uses 8-N-1. One `0x03` request can read up to 125 registers, so `150`–`190` fit in a single request.
+- Register `000` is the device type; a single-phase low-voltage hybrid should return `0x0300`.
+- Register `054` sets the power unit: `10` means that registers `167`–`172`, `176`–`178` and `190` are in 10 W units. The firmware assumes 1 W; read `054` once to confirm.
+
+Documented meanings of the candidate registers:
+
+| Register | Documented meaning |
+|---|---|
+| `167` | Grid power L1, signed |
+| `169` | Total grid power, signed; positive = import, negative = export |
+| `172` | Total power at the external CT, signed |
+| `175` | Total inverter output power |
+| `178` | Total load power, signed |
+| `179` | Load current L1, 0.01 A (not a power register) |
+| `186`–`189` | PV1–PV4 input power, W |
+
+Defined but not read by the firmware:
+
+| Register | Meaning |
+|---|---|
+| `059` | Run state: `0` standby, `1` self-check, `2` normal, `3` warning, `4` fault |
+| `101`–`102` | Warning bit words |
+| `103`–`106` | Fault bit words |
+| `182` | Battery temperature, 0.1 °C with an offset of 1000 (`1200` = 20.0 °C) |
+| `183` | Battery voltage, 0.01 V |
+
+### Writing to the Inverter
+
+The firmware is read-only: it implements only function `0x03`. Writing needs function `0x10`. **Never write** register `055` (factory function test) or the factory and calibration blocks `297`–`310` and `376`–`389`.
+
+Remote control registers, for later work (untested; absent from the main register table, so treat them with extra caution):
+
+| Register | Purpose |
+|---|---|
+| `131` | Remote mode: `1` enter, `0` exit. No effect off-grid |
+| `135` | Control target: `1` battery (DC side), `0` inverter AC input/output |
+| `136` | Control type; only `3` (by SOC) is reported to work |
+| `137` | `0` total power; per-phase control is reported not to work |
+| `141` | Target SOC (battery control) |
+| `142` | Power setpoint (AC control): negative = buy from grid, positive = feed to grid. Unit not stated; probably 0.1 % of rated power |
 
 ## Production Gates
 
